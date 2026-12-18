@@ -1,0 +1,31 @@
+{
+"day": 1,
+"id": "wuLIUtrSE-g",
+"src": "On the Basis of Sex（电影《性别为本》）",
+"theme": "wanna 弱读 + 句子重音",
+"line": "I want to know where you were.",
+"marked": "I <u>wanna</u> <b>KNOW</b> where you <b>WERE</b>.",
+"clip": [
+40.8,
+45.3
+],
+"lesson": [
+168,
+213
+],
+"points": [
+[
+"重音",
+"全句只有 know 和 were 最重，其余词都轻、快、低。"
+],
+[
+"弱读",
+"want to → wanna /ˈwɑnə/：两个词并成一个，T 消失。"
+],
+[
+"连读",
+"I‿wanna‿know：AI 双元音直接滑进 W，没有停顿，整句一口气说完。"
+]
+],
+"say": "I wanna KNOW where you WERE."
+}

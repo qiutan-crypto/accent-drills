@@ -1,0 +1,35 @@
+{
+"day": 6,
+"id": "qny-ChWw3a0",
+"src": "Captain Marvel（电影《惊奇队长》）",
+"theme": "out of → outta，两个 Flap T 串起来",
+"line": "Straight out of high school.",
+"marked": "<b>STRAI</b><i>d</i>‿ou<i>d</i>‿ə <b>HIGH</b> school.",
+"clip": [
+72.9,
+75.6
+],
+"lesson": [
+942,
+991
+],
+"points": [
+[
+"重音",
+"STRAIGHT 和 HIGH 最重，school 在句尾稍长但音高下降。"
+],
+[
+"Flap T",
+"straight out、out of 中间的 T 都变轻拍 D：strai-dou-də。"
+],
+[
+"弱读",
+"of → /ə/：out of = outta。"
+],
+[
+"Dark L",
+"school 结尾的 L 用舌根发，舌尖不要抬。"
+]
+],
+"say": "STRAI-dou-də HIGH school."
+}

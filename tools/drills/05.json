@@ -1,0 +1,31 @@
+{
+"day": 5,
+"id": "QzsPsArh8ck",
+"src": "Toy Story 4（电影《玩具总动员4》）",
+"theme": "he / him 吞掉 H，粘到前一个词上",
+"line": "Where is he? How do we reach him?",
+"marked": "Where <b>IS</b>‿(h)e? &nbsp; <b>HOW</b> do we <b>REACH</b>‿(h)im?",
+"clip": [
+73.9,
+78.4
+],
+"lesson": [
+842,
+891
+],
+"points": [
+[
+"重音",
+"Where IS he? 重音落在 is 上，因为人不见了，在问位置。"
+],
+[
+"吞音",
+"he / him 的 H 常常不发：is he → i-zee，reach him → ree-chim。"
+],
+[
+"连读",
+"吞掉 H 后一定要和前一个词粘在一起，中间不能停，否则听起来很怪。"
+]
+],
+"say": "Where I-zee? HOW do we REE-chim?"
+}

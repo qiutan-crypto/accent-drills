@@ -1,0 +1,31 @@
+{
+"day": 3,
+"id": "hCF2_0G337Y",
+"src": "Modern Family（美剧《摩登家庭》）",
+"theme": "n't 吞掉 T + Flap T 连读",
+"line": "Oh, I wouldn't worry about it.",
+"marked": "Oh, I <u>wouldn'</u> <b>WOR</b>ry a<b>BOU</b><i>d</i>‿i<sup>t</sup>.",
+"clip": [
+64.9,
+67.5
+],
+"lesson": [
+213,
+263
+],
+"points": [
+[
+"吞音",
+"wouldn't worry：n't 里的 T 完全不发，N 直接接 W。"
+],
+[
+"Flap T",
+"about it：两个元音之间的 T 变成轻拍的 D 音，abou-dit。"
+],
+[
+"Stop T",
+"句尾 it 的 T 只憋住气、不送气。这一句五个 T 没有一个是真正的 T。"
+]
+],
+"say": "Oh, I wouldn' WORry aBOUdit."
+}

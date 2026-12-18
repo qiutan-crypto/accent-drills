@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日一分钟 · 美音电影跟读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#141113);--card:light-dark(#fff,#1e191c);--ink:light-dark(#1a1416,#f3eeee);--mute:light-dark(#6b6265,#a99fa2);
+--red:#b3122e;--red2:light-dark(#8e0e24,#e0405b);--pop:#ffd23f;--line:light-dark(#e8e2df,#332b2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+header{background:var(--red);color:#fff;padding:18px 16px 0}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;justify-content:space-between}
+h1{font:900 clamp(26px,4.5vw,44px)/1.05 Archivo,"Noto Sans SC",sans-serif;margin:0}
+h1 small{display:block;font:500 15px/1.5 "Noto Sans SC",sans-serif;opacity:.85;margin-top:6px}
+.streak{font:700 15px Archivo,sans-serif;background:var(--pop);color:#1a1416;border-radius:99px;padding:6px 14px}
+/* film strip day picker */
+.strip{display:flex;gap:6px;overflow-x:auto;padding:16px 0 14px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.strip button{flex:none;scroll-snap-align:center;width:52px;height:56px;border:0;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;font:700 18px Archivo,sans-serif;position:relative}
+.strip button span{display:block;font:500 10px "Noto Sans SC";opacity:.75}
+.strip button.on{background:var(--pop);color:#1a1416}
+.strip button.done::after{content:"✓";position:absolute;top:2px;right:5px;font-size:11px}
+.strip button:disabled{opacity:.35;cursor:default}
+.strip button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{padding:20px 16px 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.screen{background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;position:relative;box-shadow:0 0 0 6px var(--ink)}
+#yt{width:100%;height:100%}
+.gap{position:absolute;inset:0;display:none;place-items:center;background:rgba(179,18,46,.92);color:#fff;text-align:center;font:900 clamp(22px,4vw,38px)/1.2 Archivo,"Noto Sans SC";padding:20px}
+.gap.show{display:grid}
+.gap small{display:block;font:500 15px "Noto Sans SC";opacity:.9;margin-top:8px}
+.now{margin:14px 0 6px;font-size:14px;color:var(--mute);min-height:1.6em}
+.now b{color:var(--red2)}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modes button{border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 6px;min-height:64px;text-align:center;line-height:1.3}
+.modes button b{display:block;font-size:16px}
+.modes button small{color:var(--mute);font-size:12.5px}
+.modes button.main{background:var(--red);border-color:var(--red);color:#fff}
+.modes button.main small{color:#ffe7ea}
+.modes button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-size:14px;color:var(--mute)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);padding:6px 11px;min-height:36px;font-size:14px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.stop{margin-left:auto;border:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 16px;min-height:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tag{display:inline-block;background:var(--pop);color:#1a1416;font:700 13px "Noto Sans SC";border-radius:6px;padding:2px 9px}
+.src{color:var(--mute);font-size:14px;margin:8px 0 0}
+.line{font:700 clamp(22px,3vw,28px)/1.3 Archivo,"Noto Sans SC",sans-serif;margin:14px 0 6px}
+.marked{font:500 clamp(19px,2.6vw,23px)/1.6 Archivo,sans-serif;background:light-dark(#fff6d6,#2a2414);border-radius:10px;padding:10px 14px;margin:0 0 6px}
+.marked b{color:var(--red2);font-weight:900}
+.marked u{text-decoration:2px underline dashed var(--mute);text-underline-offset:4px}
+.marked i{font-style:normal;color:#2a7fbd;font-weight:700}
+.legend{font-size:12.5px;color:var(--mute);margin:0 0 16px}
+.legend b{color:var(--red2)}.legend i{font-style:normal;color:#2a7fbd;font-weight:700}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pts li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;align-items:baseline}
+.pts li span{font:700 13px "Noto Sans SC";color:var(--red2);border:1.5px solid currentColor;border-radius:6px;text-align:center;padding:1px 0}
+.say{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.say strong{display:block;color:var(--ink);font:700 19px Archivo,sans-serif;margin-top:4px}
+.reps{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.f{background:var(--red)}
+.done{border:2px solid var(--red);background:transparent;color:var(--red2);border-radius:99px;padding:8px 18px;min-height:44px;font-weight:700}
+.done.yes{background:var(--red);color:#fff}
+details{margin-top:16px;font-size:14px;color:var(--mute)}
+details summary{cursor:pointer;min-height:32px}
+.tune{display:grid;grid-template-columns:auto repeat(4,auto);gap:6px 8px;align-items:center;margin-top:8px}
+.tune button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 8px;min-height:34px;font-size:13px}
+.how{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.how div{border-top:4px solid var(--red);padding-top:10px;font-size:14px;color:var(--mute)}
+.how b{display:block;color:var(--ink);font-size:16px}
+footer{font-size:12.5px;color:var(--mute);text-align:center;padding:0 16px 30px}
+footer a{color:inherit}
+.soon{padding:40px 20px;text-align:center;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <h1>每日一分钟 · 美音电影跟读<small>取材自 Rachel's English「American English Accent Training with Movies &amp; TV Series」，一天一集，每集只练一句</small></h1>
+    <div class="streak" id="streak">已完成 0 天</div>
+  </div>
+  <nav class="strip" id="strip" aria-label="选择第几天"></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="grid">
+    <section>
+      <div class="screen"><div id="yt"></div><div class="gap" id="gap"></div></div>
+      <p class="now" id="now">点下面的按钮开始。</p>
+      <div class="modes">
+        <button class="main" id="m-all"><b>▶ 一分钟全流程</b><small>原片 → Rachel 讲解</small></button>
+        <button id="m-clip"><b>🎬 只听原片</b><small>循环播放这一句</small></button>
+        <button id="m-lesson"><b>👩‍🏫 Rachel 讲解</b><small>慢速拆解，听清楚</small></button>
+        <button id="m-shadow"><b>🗣 跟读 ×5</b><small>播一遍，留空你说一遍</small></button>
+      </div>
+      <div class="bar">
+        原片速度
+        <span class="seg" id="rate"><button data-r="1" class="on">1×</button><button data-r="0.75">0.75×</button><button data-r="0.5">0.5×</button></span>
+        <button class="stop" id="stop">■ 停止</button>
+      </div>
+    </section>
+
+    <section class="card" id="panel"></section>
+  </div>
+
+  <div class="how">
+    <div><b>1 · 先听原片</b>不看字幕听 3 遍，猜猜他说了什么。</div>
+    <div><b>2 · 听 Rachel 讲解</b>她会把这句放慢、拆开，告诉你哪里吞音、哪里连读。</div>
+    <div><b>3 · 对着标注读</b>红字重读、虚线弱读、蓝字是变音的 T/D。</div>
+    <div><b>4 · 跟读 5 遍</b>原片播完会留出同样长的空白，你照着说，越像越好。</div>
+  </div>
+</main>
+<footer>视频版权归 Rachel's English 及原影视作品所有，本页只嵌入 YouTube 官方播放器并按时间点播放。<br>
+<a href="https://www.youtube.com/playlist?list=PLrqHrGoMJdTRGACf4OcuiimPzAUnoHPIe" target="_blank" rel="noopener">原播放清单</a></footer>
+
+<script src="drills.js"></script>
+<script>
+{
+const TOTAL = 38;
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('ae.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('ae.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const byDay = Object.fromEntries(DRILLS.map(d => [d.day, d]));
+let start = store.get('start', null);
+const today = new Date(); const tkey = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate();
+if (!start) { start = tkey; store.set('start', start); }
+const [sy, sm, sd] = start.split('-').map(Number);
+const dayNum = Math.floor((new Date(today.getFullYear(), today.getMonth(), today.getDate()) - new Date(sy, sm - 1, sd)) / 864e5) + 1;
+const maxBuilt = Math.max(...DRILLS.map(d => d.day));
+let cur = Number(location.hash.replace('#day-', '')) || store.get('last', 0) || Math.min(Math.max(dayNum, 1), maxBuilt);
+if (!byDay[cur]) cur = 1;
+let rate = 1;
+
+function doneSet() { return store.get('done', {}); }
+function drawStrip() {
+  const done = doneSet();
+  let h = '';
+  for (let i = 1; i <= TOTAL; i++) {
+    const ok = !!byDay[i];
+    h += `<button data-d="${i}" class="${i === cur ? 'on' : ''} ${done[i] ? 'done' : ''}" ${ok ? '' : 'disabled title="即将推出"'} aria-label="第 ${i} 天">${i}<span>${i === dayNum ? '今天' : 'Day'}</span></button>`;
+  }
+  $('strip').innerHTML = h;
+  const n = Object.keys(done).length;
+  $('streak').textContent = '已完成 ' + n + ' / ' + TOTAL + ' 天';
+  $('strip').querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function seg(d, which) {
+  const adj = store.get('adj.' + d.day, {});
+  const base = d[which];
+  const a = adj[which] || [0, 0];
+  return [Math.max(0, base[0] + a[0]), base[1] + a[1]];
+}
+function fmt(s) { s = Math.round(s * 10) / 10; const m = Math.floor(s / 60); const r = (s - m * 60).toFixed(1).padStart(4, '0'); return m + ':' + r; }
+function drawPanel() {
+  const d = byDay[cur];
+  const reps = store.get('reps.' + d.day, 0);
+  const done = doneSet()[d.day];
+  const c = seg(d, 'clip'), l = seg(d, 'lesson');
+  $('panel').innerHTML = `
+    <span class="tag">Day ${d.day} · ${d.theme}</span>
+    <p class="src">${d.src}</p>
+    <p class="line">${d.line}</p>
+    <p class="marked">${d.marked}</p>
+    <p class="legend"><b>大写红字</b>=重读　<u style="text-decoration:underline dashed">虚线</u>=弱读　<i>蓝字</i>=变音的 T/D　‿=连读　(h)=吞掉</p>
+    <ul class="pts">${d.points.map(p => `<li><span>${p[0]}</span><div>${p[1]}</div></li>`).join('')}</ul>
+    <p class="say">照这个感觉念：<strong>${d.say}</strong></p>
+    <div class="reps"><span>今天跟读</span><div class="dots">${Array.from({ length: 10 }, (_, i) => `<i class="${i < reps ? 'f' : ''}"></i>`).join('')}</div><span>${reps} 遍</span></div>
+    <p style="margin:16px 0 0"><button class="done ${done ? 'yes' : ''}" id="done">${done ? '✓ 今天这集练完了' : '标记为练完'}</button></p>
+    <details><summary>声音没对准？微调时间点</summary>
+      <div class="tune">
+        <span>原片 ${fmt(c[0])}–${fmt(c[1])}</span>
+        <button data-t="clip,0,-0.5">起点 −0.5</button><button data-t="clip,0,0.5">起点 +0.5</button>
+        <button data-t="clip,1,-0.5">终点 −0.5</button><button data-t="clip,1,0.5">终点 +0.5</button>
+        <span>讲解 ${fmt(l[0])}–${fmt(l[1])}</span>
+        <button data-t="lesson,0,-1">起点 −1</button><button data-t="lesson,0,1">起点 +1</button>
+        <button data-t="lesson,1,-1">终点 −1</button><button data-t="lesson,1,1">终点 +1</button>
+      </div>
+      <p>微调只存在这台设备的浏览器里。<a href="https://www.youtube.com/watch?v=${d.id}&t=${Math.floor(c[0])}s" target="_blank" rel="noopener">在 YouTube 打开原视频</a></p>
+    </details>`;
+}
+function select(n) {
+  stop(); cur = n; store.set('last', n); history.replaceState(null, '', '#day-' + n);
+  drawStrip(); drawPanel(); cue();
+  $('now').textContent = '第 ' + n + ' 天已就绪，点按钮开始。';
+}
+
+/* ---------- player + sequencer ---------- */
+let player, ready = false, queue = [], timer = null, step = null, loopFn = null;
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('yt', { videoId: byDay[cur].id, playerVars: { playsinline: 1, rel: 0, modestbranding: 1, start: Math.floor(byDay[cur].clip[0]) },
+    events: { onReady: () => { ready = true; } } });
+};
+const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+function cue() { if (ready) player.cueVideoById({ videoId: byDay[cur].id, startSeconds: byDay[cur].clip[0] }); }
+function showGap(on, text, sub) { const g = $('gap'); g.classList.toggle('show', on); if (on) g.innerHTML = text + (sub ? `<small>${sub}</small>` : ''); }
+function stop() { clearInterval(timer); timer = null; queue = []; step = null; loopFn = null; showGap(false); if (ready) player.pauseVideo(); }
+function run(steps, onEnd) {
+  if (!ready) { $('now').textContent = '播放器还在加载，请稍等一秒再点。'; return; }
+  stop(); queue = steps.slice(); loopFn = onEnd || null; next();
+  timer = setInterval(tick, 80);
+}
+function next() {
+  step = queue.shift();
+  if (!step) { if (loopFn) { const f = loopFn; f(); return; } stop(); $('now').innerHTML = '播完了。再来一遍？'; return; }
+  const d = byDay[cur];
+  if (step.type === 'play') {
+    showGap(false);
+    player.setPlaybackRate(step.rate || 1);
+    const vid = player.getVideoData && player.getVideoData().video_id;
+    if (vid !== d.id) player.loadVideoById({ videoId: d.id, startSeconds: step.s });
+    else { player.seekTo(step.s, true); player.playVideo(); }
+    step.t0 = Date.now();
+    $('now').innerHTML = step.label;
+  } else {
+    player.pauseVideo();
+    step.until = Date.now() + step.ms;
+    showGap(true, step.text, step.sub);
+    $('now').innerHTML = step.label || '';
+  }
+}
+function tick() {
+  if (!step) return;
+  if (step.type === 'play') {
+    const t = player.getCurrentTime ? player.getCurrentTime() : 0;
+    if (t >= step.e || Date.now() - step.t0 > ((step.e - step.s) / (step.rate || 1) + 8) * 1000) next();
+  } else if (Date.now() >= step.until) next();
+}
+function clipStep(label) { const c = seg(byDay[cur], 'clip'); return { type: 'play', s: c[0], e: c[1], rate, label }; }
+function lessonStep() { const l = seg(byDay[cur], 'lesson'); return { type: 'play', s: l[0], e: l[1], rate: 1, label: '👩‍🏫 <b>Rachel 讲解</b>：注意她怎么放慢、怎么拆音' }; }
+function addRep() { const k = 'reps.' + cur; store.set(k, store.get(k, 0) + 1); drawPanel(); }
+
+$('m-all').onclick = () => run([clipStep('🎬 <b>原片</b>：先听一遍'), { type: 'gap', ms: 1200, text: '接下来听 Rachel 讲解' }, lessonStep(), { type: 'gap', ms: 1000, text: '再听一遍原片' }, clipStep('🎬 <b>原片</b>：现在能听清了吗？')]);
+$('m-lesson').onclick = () => run([lessonStep()]);
+$('m-clip').onclick = () => { let n = 0; const go = () => { n++; run([clipStep(`🎬 <b>原片循环</b> 第 ${n} 遍（点“停止”结束）`), { type: 'gap', ms: 700, text: '…' }], go); }; go(); };
+$('m-shadow').onclick = () => {
+  const c = seg(byDay[cur], 'clip'); const len = (c[1] - c[0]) / rate * 1000 + 800;
+  const steps = [];
+  for (let i = 1; i <= 5; i++) {
+    steps.push(clipStep(`🗣 <b>跟读 ${i}/5</b>：先听`));
+    steps.push({ type: 'gap', ms: len, text: '轮到你说', sub: byDay[cur].say, label: `🗣 <b>跟读 ${i}/5</b>：照着说一遍`, rep: true });
+  }
+  run(steps, () => { stop(); $('now').innerHTML = '5 遍跟读完成 👏'; });
+};
+const _next = next;
+next = function () { if (step && step.rep) addRep(); _next(); };
+$('stop').onclick = () => { stop(); $('now').textContent = '已停止。'; };
+$('rate').onclick = e => { const b = e.target.closest('button'); if (!b) return; rate = Number(b.dataset.r); [...$('rate').children].forEach(x => x.classList.toggle('on', x === b)); };
+$('strip').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) select(Number(b.dataset.d)); };
+$('panel').onclick = e => {
+  if (e.target.id === 'done') { const d = doneSet(); if (d[cur]) delete d[cur]; else d[cur] = tkey; store.set('done', d); drawStrip(); drawPanel(); return; }
+  const t = e.target.dataset.t; if (!t) return;
+  const [w, i, v] = t.split(','); const k = 'adj.' + cur; const a = store.get(k, {}); a[w] = a[w] || [0, 0]; a[w][+i] += Number(v); store.set(k, a);
+  drawPanel(); e.target.closest('details') && (document.querySelector('#panel details').open = true);
+};
+addEventListener('hashchange', () => { const n = Number(location.hash.replace('#day-', '')); if (byDay[n] && n !== cur) select(n); });
+drawStrip(); drawPanel();
+}
+</script>
+</body>
+</html>

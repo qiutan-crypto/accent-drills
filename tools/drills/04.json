@@ -1,0 +1,35 @@
+{
+"day": 4,
+"id": "Qyy4wKhO-ZE",
+"src": "Avengers: Endgame（电影《复仇者联盟4》）",
+"theme": "of 弱读成 ə + Flap T + the 在元音前读 /ði/",
+"line": "Part of the journey is the end.",
+"marked": "<b>PAR</b><i>d</i>‿ə the <b>JOUR</b>ney is <u>thee</u>‿<b>END</b>.",
+"clip": [
+72.8,
+76.3
+],
+"lesson": [
+660,
+710
+],
+"points": [
+[
+"重音",
+"三个重读：PART、JOUR-、END，其他都轻快带过。"
+],
+[
+"弱读",
+"of → /ə/：V 音丢掉，只剩 schwa，part of the → par-də-the。"
+],
+[
+"Flap T",
+"R 之后、元音之前的 T 变成轻拍 D：part of → par-dəv。"
+],
+[
+"规则",
+"the 后面接元音开头的词读 /ði/：the end。"
+]
+],
+"say": "PAR-də the JOURney is thee END."
+}

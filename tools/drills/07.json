@@ -1,0 +1,35 @@
+{
+"day": 7,
+"id": "MXOqZ5Qyszw",
+"src": "Good Boys（电影《好小子们》）",
+"theme": "just too 两个 T 合一 + -ed 读 /t/ + 辅音接元音连读",
+"line": "It's just too messed up for kids your age.",
+"marked": "It's jus<i>t</i>‿too <b>MESS</b>‿<b>TUP</b> fer <b>KIDS</b> yer <b>AGE</b>.",
+"clip": [
+78.0,
+80.9
+],
+"lesson": [
+781,
+832
+],
+"points": [
+[
+"合并",
+"just too：结尾 T + 开头 T 合成一个真 T，不要发两次。"
+],
+[
+"-ed",
+"messed 的 -ed 前面是清音 S，所以读 /t/：mest，再连到 up → mes-tup。"
+],
+[
+"弱读",
+"for → fer，your → yer，都读成 schwa + R。"
+],
+[
+"Stop P",
+"up 的 P 双唇合上但不送气，直接接 for。"
+]
+],
+"say": "It's jus-too MES-TUP fer KIDS yer AGE."
+}

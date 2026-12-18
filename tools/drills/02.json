@@ -1,0 +1,31 @@
+{
+"day": 2,
+"id": "TDV96EQBk8I",
+"src": "Grey's Anatomy（美剧《实习医生格蕾》）",
+"theme": "-ing 读成 -in' + to 弱化 + 一般疑问句升调",
+"line": "Jackson left without talking to you?",
+"marked": "<b>JACK</b>son left without <b>TALK</b>in' <u>tə</u> you? ↗",
+"clip": [
+81.5,
+86.5
+],
+"lesson": [
+488,
+531
+],
+"points": [
+[
+"弱读",
+"talking → talkin'：NG 换成 N，口语里非常常见。"
+],
+[
+"弱读",
+"to → /ə/：N 后面的 T 直接省掉，只剩一个轻 schwa，talkin'‿ə‿you。"
+],
+[
+"语调",
+"一般疑问句结尾升调 ↗；同一句降调就是陈述句。"
+]
+],
+"say": "JACKson left without TALKin' ə you? ↗"
+}
